@@ -55,6 +55,69 @@ export function AlertDialog({ title = '알림', text, onClose }) {
   )
 }
 
+// 카카오톡, 인스타그램, 네이버 앱 등 '앱 안의 브라우저'는 파일 내려받기를 막아 두어 이미지 저장이 안 됩니다.
+// (카카오톡은 "지원하지 않는 형식입니다"가 뜸) 이때는 외부 브라우저로 열도록 안내합니다.
+function inAppBrowser() {
+  const ua = navigator.userAgent
+  if (/KAKAOTALK/i.test(ua)) return '카카오톡'
+  if (/Instagram/i.test(ua)) return '인스타그램'
+  if (/FBAN|FBAV|FB_IAB/i.test(ua)) return '페이스북'
+  if (/NAVER\(inapp/i.test(ua)) return '네이버 앱'
+  if (/DaumApps/i.test(ua)) return '다음 앱'
+  if (/Line\//i.test(ua)) return '라인'
+  if (/everytimeApp/i.test(ua)) return '에브리타임'
+  if (/; wv\)/.test(ua)) return '앱'
+  return null
+}
+
+const isAndroid = () => /Android/i.test(navigator.userAgent)
+
+// 지금 페이지를 외부 브라우저로 엽니다. 못 여는 경우(아이폰의 카카오톡 외 앱)는 false
+function openExternal(app) {
+  const url = window.location.href
+  if (app === '카카오톡') {
+    window.location.href = `kakaotalk://web/openExternal?url=${encodeURIComponent(url)}`
+    return true
+  }
+  if (isAndroid()) {
+    const u = new URL(url)
+    window.location.href = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;end`
+    return true
+  }
+  return false
+}
+
+function InAppDialog({ app, onClose }) {
+  const canOpen = app === '카카오톡' || isAndroid()
+  return (
+    <div className="overlay share-overlay" onClick={(e) => (e.stopPropagation(), onClose())}>
+      <div className="sheet confirm" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-modal="true">
+        <div className="sheet-head">
+          <strong>{app} 안에서는 저장이 안 돼요</strong>
+          <button className="close" onClick={onClose} aria-label="닫기">
+            ✕
+          </button>
+        </div>
+        <p className="confirm-text alert-text">
+          {canOpen
+            ? '외부 브라우저(크롬, 사파리)로 열어서 다시 만들어 저장해 주세요. (앱과 브라우저는 저장 공간이 달라서 만든 내용이 넘어가지 않아요)\n(위 이미지를 길게 눌러 저장해 봐도 돼요)'
+            : '화면 오른쪽 위나 아래의 ⋯ 메뉴에서 "Safari로 열기"(또는 "다른 브라우저로 열기")를 눌러 주세요.\n(위 이미지를 길게 눌러 저장해 봐도 돼요)'}
+        </p>
+        <div className="preview-actions">
+          <button className="ghost" onClick={onClose}>
+            닫기
+          </button>
+          {canOpen && (
+            <button className="primary" onClick={() => openExternal(app)}>
+              외부 브라우저로 열기
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const canShareFile = (file) => !!(navigator.canShare && navigator.canShare({ files: [file] }))
 
 // 공유할 사이트 주소: index.html의 canonical 주소, 없으면 지금 주소
@@ -92,6 +155,8 @@ async function copyText(text) {
 // - 아래 주소 칸의 복사: 링크 복사
 function ImagePreview({ title, preview, onClose, onError }) {
   const [shareOpen, setShareOpen] = useState(false)
+  const [inAppNotice, setInAppNotice] = useState(false)
+  const inApp = inAppBrowser()
   const [copied, setCopied] = useState(false)
   const [kakaoBusy, setKakaoBusy] = useState(false)
   const url = siteUrl()
@@ -137,6 +202,10 @@ function ImagePreview({ title, preview, onClose, onError }) {
   }
 
   const download = () => {
+    if (inApp) {
+      setInAppNotice(true)
+      return
+    }
     const blobUrl = URL.createObjectURL(preview.file)
     const a = document.createElement('a')
     a.href = blobUrl
@@ -167,6 +236,8 @@ function ImagePreview({ title, preview, onClose, onError }) {
           </button>
         </div>
       </div>
+
+      {inAppNotice && <InAppDialog app={inApp} onClose={() => setInAppNotice(false)} />}
 
       {shareOpen && (
         <div className="overlay share-overlay" onClick={(e) => (e.stopPropagation(), setShareOpen(false))}>
