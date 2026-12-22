@@ -361,6 +361,7 @@ button {
   font-weight: 700;
 }
 
+/* 이미지 미리보기 / 확인 / 알림 창 */
 .sheet.preview {
   max-height: 90vh;
   max-height: 90dvh;
@@ -411,4 +412,1232 @@ button {
   border: none;
   background: #b3261e;
   color: #fff;
+}
+
+.alert-text {
+  white-space: pre-line;
+  word-break: break-all;
+}
+
+/* SNS 공유 버튼 (기기 공유 창을 못 쓰는 PC 등) */
+.sns {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e3e8f1;
+}
+
+.sns-tip {
+  margin: 0 0 8px;
+  color: #7a8394;
+  font-size: 12px;
+  text-align: center;
+}
+
+.sns-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 6px;
+}
+
+.sns-buttons button {
+  padding: 11px 4px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sns-x { background: #111; }
+.sns-fb { background: #1877f2; }
+.sns-more { background: #4a5568; }
+.sns-link { background: #1f7a46; }
+
+/* 라인업(그라운드) */
+.field {
+  position: relative;
+  width: var(--tw);
+  max-width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 900 / 1000;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.field-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lineup {
+  --sw: calc(var(--tw) * 0.165);
+}
+
+.lineup .slot {
+  width: var(--sw);
+  height: calc(var(--sw) * 0.8);
+}
+
+.lineup .slot .plus.pos {
+  width: calc(var(--sw) * 0.72);
+  height: calc(var(--sw) * 0.72);
+  background: rgba(8, 30, 18, 0.5);
+  border-color: rgba(255, 255, 255, 0.85);
+  font-size: calc(var(--sw) * 0.2);
+  font-weight: 800;
+}
+
+.lineup .slot .plus.dh {
+  border-color: #ffd24a;
+  color: #ffd24a;
+}
+
+.lineup .shirt img {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+
+.tag {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -12%);
+  padding: 2px calc(var(--sw) * 0.1);
+  border-radius: 999px;
+  background: rgba(10, 20, 40, 0.82);
+  color: #fff;
+  font-size: calc(var(--sw) * 0.14);
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.tag.dh {
+  background: #ffd24a;
+  color: #2a2000;
+}
+
+.players li button.used {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.sheet-title {
+  color: #3b4558;
+  font-weight: 600;
+}
+
+/* 메인 화면 */
+.home-title {
+  margin-top: 28px;
+  font-size: 30px;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.home-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 12px 12px 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(20, 30, 60, 0.06);
+}
+
+.home-card:active {
+  transform: scale(0.99);
+}
+
+.home-thumb {
+  display: block;
+  height: 200px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0f1c3d 0%, #1b2f5e 100%);
+}
+
+.home-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.home-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1c2331;
+}
+
+.home-desc {
+  font-size: 13px;
+  color: #5b6577;
+  line-height: 1.45;
+}
+
+.back {
+  display: block;
+  margin: 0 0 4px;
+  padding: 8px 4px;
+  border: none;
+  background: transparent;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 응원팀 성향 테스트 */
+.quiz-box {
+  padding: 22px 16px 24px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.quiz-lead {
+  margin: 4px 0 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #3b4558;
+}
+
+.quiz-lead strong {
+  font-size: 22px;
+  color: #1c2331;
+}
+
+.quiz-shirts {
+  margin: 8px 0 18px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #0f1c3d 0%, #1b2f5e 100%);
+}
+
+.quiz-shirts img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.quiz-start {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.quiz-fine {
+  margin: 12px 0 0;
+  color: #7a8394;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.quiz-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: #e3e8f1;
+  overflow: hidden;
+}
+
+.quiz-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #1f7a46;
+  transition: width 0.2s;
+}
+
+.quiz-count {
+  margin: 10px 0 6px;
+  color: #7a8394;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quiz-q {
+  margin: 0 0 18px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #1c2331;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+
+.quiz-options button {
+  padding: 14px 12px;
+  border: 1px solid #c3cad6;
+  border-radius: 12px;
+  background: #f8f9fc;
+  color: #1c2331;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.quiz-options button:active {
+  background: #e3e8f1;
+}
+
+.quiz-prev {
+  margin-top: 14px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #5b6577;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quiz-result {
+  background: linear-gradient(180deg, var(--tc) 0%, #0f1c3d 140%);
+  padding-bottom: 22px;
+}
+
+.quiz-result-body {
+  padding: 6px 14px 0;
+  color: #fff;
+}
+
+.quiz-result-label {
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.quiz-result-team {
+  margin: 2px 0 6px;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.quiz-result-shirt {
+  width: 52%;
+  max-width: 210px;
+  margin: 6px auto 0;
+  padding: 9% 8%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.quiz-result-shirt img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.3));
+}
+
+.quiz-result-tagline {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.quiz-result-desc {
+  margin: 8px 6px 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.quiz-result-tags {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quiz-result-tags span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quiz-result-second {
+  margin-top: 16px;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* 선수 티어표 */
+.tier-card {
+  padding-bottom: 14px;
+}
+
+.tier-board {
+  margin: 6px 4px 0;
+  border: 2px solid #0a1226;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a1226;
+}
+
+.tier-row {
+  display: flex;
+  min-height: 64px;
+  border-bottom: 2px solid #0a1226;
+}
+
+.tier-row:last-child {
+  border-bottom: none;
+}
+
+.tier-label {
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1c2331;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.tier-chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 4px;
+  padding: 5px;
+  background: #1b2540;
+  text-align: left;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 8px;
+  background: var(--tc);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.tier-pool {
+  margin-top: 18px;
+  padding: 14px 12px 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+
+.tier-pool-head {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #3b4558;
+}
+
+.tier-pool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tier-empty {
+  color: #7a8394;
+  font-size: 13px;
+}
+
+.tier-picks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.tier-picks button {
+  padding: 16px 0;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  color: #1c2331;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.tier-picks button.now {
+  border-color: #1c2331;
+}
+
+/* 오늘의 야구 운세 */
+.fortune-start {
+  padding: 24px 16px 22px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.fortune-date {
+  color: #7a8394;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fortune-ball {
+  margin: 10px 0 4px;
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.fortune-start p {
+  margin: 6px 0 16px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #3b4558;
+}
+
+.fortune-start p.quiz-fine {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.fortune-open {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* 운세 뽑는 중 */
+.fortune-ball.drawing {
+  display: inline-block;
+  animation: fortune-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes fortune-shake {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-18deg) scale(1.08); }
+  50% { transform: rotate(0) scale(1); }
+  75% { transform: rotate(18deg) scale(1.08); }
+}
+
+.fortune-start p.fortune-drawing {
+  min-height: 51px;
+}
+
+.fortune-dots span {
+  animation: fortune-dot 1.2s infinite;
+  opacity: 0;
+}
+.fortune-dots span:nth-child(2) { animation-delay: 0.2s; }
+.fortune-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes fortune-dot {
+  0%, 20% { opacity: 0; }
+  40%, 100% { opacity: 1; }
+}
+
+.fortune-bar {
+  height: 8px;
+  margin: 4px 0 0;
+  border-radius: 999px;
+  background: #e3e8f1;
+  overflow: hidden;
+}
+
+.fortune-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  animation: fortune-fill linear forwards;
+}
+
+@keyframes fortune-fill {
+  to { width: 100%; }
+}
+
+.fortune-card {
+  background: linear-gradient(180deg, var(--tc) 0%, #0f1c3d 150%);
+  padding-bottom: 20px;
+  animation: fortune-pop 0.35s ease-out;
+}
+
+@keyframes fortune-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fortune-body {
+  padding: 4px 14px 0;
+  color: #fff;
+}
+
+.fortune-card .fortune-date {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.fortune-team {
+  margin: 2px 0 8px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.fortune-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+}
+
+.fortune-num {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.fortune-unit {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.fortune-level {
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #ffd24a;
+  color: #2a2000;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.fortune-lucky {
+  margin-top: 10px;
+}
+
+.fortune-cap {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* 행운 선수: 구단 색 유니폼을 입은 그림(public/players) + 이름만 표시 */
+.fortune-figure {
+  width: min(44vw, 190px);
+  margin: 6px auto 0;
+  padding: 8px 8px 0;
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+}
+
+.fortune-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.fortune-name {
+  width: min(44vw, 190px);
+  margin: 0 auto;
+  padding: 8px 0 9px;
+  border-radius: 0 0 20px 20px;
+  background: #fff;
+  color: var(--tc);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.fortune-stats {
+  list-style: none;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  max-width: 300px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.fortune-stats li {
+  padding: 6px 0;
+  text-align: left;
+}
+
+.fortune-stats li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.fortune-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fortune-stat-row small {
+  margin-left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.fortune-stat-line {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.fortune-stars {
+  color: #ffd24a;
+  letter-spacing: 2px;
+}
+
+.fortune-stars .off {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.fortune-msg {
+  margin: 14px 6px 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.fortune-foot {
+  margin: 6px 0 0;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* 선수 월드컵 */
+.wc-start {
+  padding: 22px 16px 22px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.wc-opt-title {
+  margin: 14px 0 6px;
+  color: #7a8394;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wc-opts {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.wc-opts button {
+  flex: 1;
+  padding: 11px 6px;
+  border: 1px solid #c3cad6;
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  color: #3b4558;
+}
+
+.wc-opts button.on {
+  border-color: #1c2331;
+  background: #1c2331;
+  color: #fff;
+}
+
+.wc-start .quiz-start {
+  margin-top: 20px;
+}
+
+.wc-play {
+  padding: 16px 12px 14px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.wc-round {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.wc-round strong {
+  font-size: 20px;
+}
+
+.wc-round span {
+  color: #7a8394;
+  font-weight: 700;
+}
+
+.wc-versus {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px 14px;
+  border: 2px solid #dfe3ea;
+  border-radius: 16px;
+  background: #f8f9fc;
+  animation: fortune-pop 0.25s ease-out;
+}
+
+.wc-card:active {
+  border-color: #1f7a46;
+  background: #eaf6ee;
+}
+
+.wc-fig {
+  display: block;
+  width: 100%;
+}
+
+.wc-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.wc-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: #1c2331;
+}
+
+.wc-team {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.wc-vs {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1c2331;
+  color: #ffd24a;
+  font-size: 13px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wc-play .quiz-prev {
+  display: block;
+  margin: 14px auto 0;
+}
+
+.wc-result {
+  background: linear-gradient(180deg, var(--tc) 0%, #0f1c3d 150%);
+  padding-bottom: 22px;
+}
+
+.wc-result-body {
+  padding: 4px 14px 0;
+  color: #fff;
+}
+
+.wc-result-team {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.wc-result-rank {
+  list-style: none;
+  margin: 14px auto 0;
+  padding: 10px 14px;
+  max-width: 320px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.wc-result-rank li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 14px;
+}
+
+.wc-result-rank li span {
+  opacity: 0.8;
+  font-weight: 700;
+}
+
+.wc-result-rank li strong {
+  text-align: right;
+}
+
+/* 직관 승률 카드 */
+.attend-empty {
+  padding: 22px 16px;
+  border: 1px solid #dfe3ea;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+
+.attend-empty p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3b4558;
+}
+
+.attend-card {
+  background: linear-gradient(180deg, var(--tc) 0%, #0f1c3d 150%);
+  padding-bottom: 22px;
+}
+
+.attend-body {
+  padding: 4px 14px 0;
+  color: #fff;
+}
+
+.attend-label {
+  margin-top: 4px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.attend-rate {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.attend-rate span {
+  margin-left: 2px;
+  font-size: 26px;
+}
+
+.attend-badge {
+  display: inline-block;
+  margin: 4px 0 0;
+}
+
+.attend-record {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.attend-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 14px;
+}
+
+.dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dot.W {
+  background: #ffd24a;
+  color: #2a2000;
+}
+
+.dot.L {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.dot.D {
+  background: #9aa3b5;
+  color: #fff;
+}
+
+.attend-dots-cap {
+  margin-top: 6px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.attend-best {
+  margin: 16px auto 0;
+  padding: 10px 14px;
+  max-width: 300px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.attend-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 16px 14px;
+  border: 1px solid #dfe3ea;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+
+.attend-form-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.attend-form label {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #3b4558;
+}
+
+.attend-form input,
+.attend-form select {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #c3cad6;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.attend-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.attend-results button {
+  padding: 12px 0;
+  border: 2px solid #c3cad6;
+  border-radius: 12px;
+  background: #fff;
+  color: #3b4558;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.attend-results button.W.on {
+  border-color: #e0a800;
+  background: #ffd24a;
+  color: #2a2000;
+}
+
+.attend-results button.D.on {
+  border-color: #6d7689;
+  background: #9aa3b5;
+  color: #fff;
+}
+
+.attend-results button.L.on {
+  border-color: #1c2331;
+  background: #1c2331;
+  color: #fff;
+}
+
+.attend-add {
+  padding: 13px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.attend-list {
+  margin-top: 16px;
+  padding: 12px 12px 6px;
+  border: 1px solid #dfe3ea;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+}
+
+.attend-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.attend-clear {
+  border: none;
+  background: transparent;
+  color: #b3261e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.attend-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.attend-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid #eef0f4;
+  font-size: 14px;
+}
+
+.attend-date {
+  color: #7a8394;
+  font-size: 13px;
+}
+
+.attend-vs {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.attend-res {
+  min-width: 28px;
+  padding: 2px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.attend-res.W {
+  background: #ffd24a;
+  color: #2a2000;
+}
+
+.attend-res.D {
+  background: #9aa3b5;
+  color: #fff;
+}
+
+.attend-res.L {
+  background: #1c2331;
+  color: #fff;
+}
+
+.attend-list li button {
+  border: none;
+  background: transparent;
+  color: #9aa3b5;
+  font-size: 15px;
+}
+
+/* 소개 / 개인정보처리방침 */
+.info {
+  margin-top: 8px;
+  padding: 4px 16px 12px;
+  border: 1px solid #dfe3ea;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #2b3445;
+}
+
+.info h2 {
+  margin: 14px 0 4px;
+  font-size: 17px;
+}
+
+.info h3 {
+  margin: 16px 0 2px;
+  font-size: 15px;
+}
+
+.info p {
+  margin: 4px 0;
+}
+
+.info ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.info a {
+  color: #1d6fd8;
+  word-break: break-all;
+}
+
+.info-date {
+  color: #7a8394;
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0 24px;
+  font-size: 13px;
+}
+
+.footer-links button,
+.footer-links a {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #5b6577;
+  font: inherit;
+  text-decoration: underline;
 }
