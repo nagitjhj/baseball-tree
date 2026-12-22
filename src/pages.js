@@ -35,9 +35,9 @@ export const PAGES = [
   {
     id: 'worldcup',
     title: '선수 월드컵 - KBO 최애 선수 이상형 월드컵 | 야구 팬 놀이터',
-    description: '16강 또는 8강 토너먼트로 KBO 최애 선수를 가려 보세요. 우리 팀 선수만, 또는 KBO 전체에서 고를 수 있어요.',
+    description: '32강 또는 16강 토너먼트로 KBO 최애 선수를 가려 보세요. 우리 팀 선수만, 또는 KBO 전체에서 고를 수 있어요.',
     name: '선수 월드컵',
-    desc: '선수 16명 중 내 최애를 1대1로 골라 우승자를 가려요.',
+    desc: '선수 32명 중 내 최애를 1대1로 골라 우승자를 가려요.',
     sub: '구단을 고르고 시작하세요. 마음에 드는 선수를 눌러 최애를 가려 보세요.',
     thumb: 'worldcup-thumb.png',
     needsTeam: true,

@@ -1404,6 +1404,150 @@ button {
   text-align: right;
 }
 
+/* 월드컵 우승 화면 꾸미기 */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wc-result {
+  position: relative;
+  overflow: hidden;
+  animation: wc-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes wc-pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+.wc-result .card-title,
+.wc-result-body {
+  position: relative;
+}
+
+.wc-card-confetti i {
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
+  opacity: 0.9;
+}
+
+.wc-ribbon {
+  margin: 2px 0 6px;
+}
+
+.wc-ribbon span {
+  display: inline-block;
+  padding: 6px 18px;
+  border: 3px solid #1d1d2b;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff2a8 0%, #ffd24a 50%, #e8a41a 100%);
+  color: #3a2600;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  animation: wc-ribbon 0.6s 0.2s both cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes wc-ribbon {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+
+.wc-stage {
+  position: relative;
+  width: min(44vw, 190px);
+  margin: 26px auto 0;
+}
+
+/* 뒤로 퍼지는 금빛 빛줄기 */
+.wc-rays {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 226, 120, 0.42) 0deg 9deg, rgba(255, 226, 120, 0) 9deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%);
+  mask: radial-gradient(circle, #000 25%, transparent 68%);
+  animation: wc-spin 18s linear infinite;
+}
+
+@keyframes wc-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.wc-figure,
+.wc-name-plate {
+  position: relative;
+  width: 100%;
+  box-shadow: 0 0 0 4px #ffd24a, 0 0 22px rgba(255, 210, 74, 0.75);
+}
+
+.wc-figure {
+  margin-top: 0;
+}
+
+.wc-name-plate {
+  font-size: 21px;
+}
+
+.wc-trophy {
+  font-size: 18px;
+}
+
+.wc-crown {
+  position: absolute;
+  left: 50%;
+  top: -11%;
+  width: 46%;
+  transform: translateX(-50%) rotate(-8deg);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25));
+  animation: wc-crown 0.7s 0.35s both cubic-bezier(0.3, 1.5, 0.5, 1);
+  z-index: 1;
+}
+
+@keyframes wc-crown {
+  from { opacity: 0; transform: translate(-50%, -70px) rotate(-30deg); }
+  to { opacity: 1; transform: translateX(-50%) rotate(-8deg); }
+}
+
+.wc-sparkle {
+  position: absolute;
+  color: #ffe27a;
+  font-size: 22px;
+  text-shadow: 0 0 8px rgba(255, 226, 122, 0.9);
+  animation: wc-twinkle 1.4s ease-in-out infinite;
+}
+.wc-sparkle.s1 { left: -22%; top: 8%; }
+.wc-sparkle.s2 { right: -20%; top: 22%; font-size: 16px; animation-delay: 0.4s; }
+.wc-sparkle.s3 { left: -14%; top: 62%; font-size: 15px; animation-delay: 0.8s; }
+.wc-sparkle.s4 { right: -24%; top: 70%; animation-delay: 0.2s; }
+
+@keyframes wc-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-rays,
+  .wc-sparkle,
+  .wc-crown,
+  .wc-ribbon span,
+  .wc-result {
+    animation: none;
+  }
+}
+
 /* 직관 승률 카드 */
 .attend-empty {
   padding: 22px 16px;
