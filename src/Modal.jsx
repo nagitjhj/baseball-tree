@@ -84,11 +84,14 @@ async function copyText(text) {
   }
 }
 
-// 만든 이미지를 보여 주고 공유 버튼들을 둡니다.
-// - 공유하기: 이미지 파일 공유가 되는 기기(대부분의 휴대폰)에서만 보이고, 기기 공유 창을 띄웁니다.
+// 만든 이미지를 보여 주고 공유하기 / 이미지 저장 버튼을 둡니다.
+// 공유하기를 누르면 공유 창(유튜브 공유 창처럼)이 뜹니다.
 // - 카카오톡: 만든 이미지가 들어간 카카오톡 메시지 (PC는 카카오 로그인 창이 뜸)
-// - X, 페이스북, 링크 복사: 링크만 공유됩니다.
+// - X: 링크만 공유
+// - 더보기: 이미지 파일 공유가 되는 기기(대부분의 휴대폰)에서만 보이고, 기기 공유 창(인스타그램 등)을 띄움
+// - 아래 주소 칸의 복사: 링크 복사
 function ImagePreview({ title, preview, onClose, onError }) {
+  const [shareOpen, setShareOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [kakaoBusy, setKakaoBusy] = useState(false)
   const url = siteUrl()
@@ -156,42 +159,64 @@ function ImagePreview({ title, preview, onClose, onError }) {
         <img className="preview-img" src={preview.dataUrl} alt={`${title} 이미지`} />
         <p className="preview-tip">저장이 안 되면 이미지를 길게 눌러 저장해 주세요.</p>
         <div className="preview-actions">
-          {nativeShare && (
-            <button className="primary" onClick={share}>
-              공유하기
-            </button>
-          )}
-          <button className={nativeShare ? 'ghost' : 'primary'} onClick={download}>
+          <button className="primary" onClick={() => setShareOpen(true)}>
+            공유하기
+          </button>
+          <button className="ghost" onClick={download}>
             이미지 저장
           </button>
         </div>
-
-        <div className="sns">
-          <div className="sns-buttons">
-            <button className="sns-kakao" onClick={kakao} disabled={kakaoBusy}>
-              {kakaoBusy ? '여는 중...' : '카카오톡'}
-            </button>
-            <button
-              className="sns-x"
-              onClick={() =>
-                openPopup(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`)
-              }
-            >
-              X
-            </button>
-            <button
-              className="sns-fb"
-              onClick={() => openPopup(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`)}
-            >
-              페이스북
-            </button>
-            <button className="sns-link" onClick={copyLink}>
-              {copied ? '복사했어요!' : '링크 복사'}
-            </button>
-          </div>
-          <p className="sns-tip">X·페이스북은 링크만 올라가요. 이미지는 저장해서 함께 올려 주세요.</p>
-        </div>
       </div>
+
+      {shareOpen && (
+        <div className="overlay share-overlay" onClick={(e) => (e.stopPropagation(), setShareOpen(false))}>
+          <div className="sheet share-sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+            <div className="sheet-head">
+              <strong>공유하기</strong>
+              <button className="close" onClick={() => setShareOpen(false)} aria-label="닫기">
+                ✕
+              </button>
+            </div>
+
+            <div className="share-icons">
+              <button onClick={kakao} disabled={kakaoBusy}>
+                <span className="share-icon kakao" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26">
+                    <path fill="#191919" d="M12 4C6.9 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.4 0 .8.1 1.2.1 5.1 0 9-3.2 9-7.1S17.1 4 12 4z" />
+                  </svg>
+                </span>
+                {kakaoBusy ? '여는 중...' : '카카오톡'}
+              </button>
+              <button
+                onClick={() =>
+                  openPopup(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`)
+                }
+              >
+                <span className="share-icon x" aria-hidden="true">
+                  X
+                </span>
+                X
+              </button>
+              {nativeShare && (
+                <button onClick={share}>
+                  <span className="share-icon more" aria-hidden="true">
+                    ⋯
+                  </span>
+                  더보기
+                </button>
+              )}
+            </div>
+
+            <div className="share-link">
+              <input value={url} readOnly onFocus={(e) => e.target.select()} aria-label="공유 주소" />
+              <button className="primary" onClick={copyLink}>
+                {copied ? '복사됨' : '복사'}
+              </button>
+            </div>
+            <p className="share-tip">카카오톡은 이미지가 함께 가고, X는 링크만 올라가요.</p>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
