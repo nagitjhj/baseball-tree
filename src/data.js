@@ -1,10 +1,10 @@
 // 10개 구단 정보. color는 팀 선택 버튼 색입니다. 티셔츠 이미지는 public/shirts/<id>.png 입니다.
 // 로고/엠블럼은 쓰지 않고 팀 느낌의 색만 사용합니다. 색은 마음대로 바꿔도 됩니다.
 export const TEAMS = [
+  { id: 'kiwoom', name: '키움 히어로즈', color: '#570514' },
   { id: 'doosan', name: '두산 베어스', color: '#1a1748' },
   { id: 'lg', name: 'LG 트윈스', color: '#c30452' },
   { id: 'ssg', name: 'SSG 랜더스', color: '#ce0e2d' },
-  { id: 'kiwoom', name: '키움 히어로즈', color: '#570514' },
   { id: 'hanwha', name: '한화 이글스', color: '#f37321' },
   { id: 'kia', name: 'KIA 타이거즈', color: '#ea0029' },
   { id: 'samsung', name: '삼성 라이온즈', color: '#074ca1' },
