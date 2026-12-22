@@ -38,6 +38,64 @@ export default function Tree({ teamId }) {
   const [confirmClear, setConfirmClear] = useState(false)
   const team = teamById[teamId]
 
+  // 드래그로 옮기기: 걸린 티셔츠를 끌어 다른 자리에 놓으면 옮겨지고, 선수가 있던 자리면 서로 바뀝니다.
+  // drag: { from, x, y, w, over } (over: 지금 손가락/마우스 아래에 있는 자리)
+  const [drag, setDrag] = useState(null)
+  const pressRef = useRef(null) // 누른 위치 (조금 움직여야 드래그로 봅니다)
+  const draggedRef = useRef(false) // 드래그 직후에 오는 클릭은 무시
+
+  const slotAt = (x, y) => {
+    const el = document.elementFromPoint(x, y)?.closest('[data-slot]')
+    return el ? Number(el.dataset.slot) : null
+  }
+
+  const onPointerDown = (e, i) => {
+    if (!slots[i] || (e.pointerType === 'mouse' && e.button !== 0)) return
+    const r = e.currentTarget.getBoundingClientRect()
+    pressRef.current = { from: i, sx: e.clientX, sy: e.clientY, w: r.width, id: e.pointerId }
+    draggedRef.current = false
+  }
+
+  useEffect(() => {
+    const move = (e) => {
+      const p = pressRef.current
+      if (!p || e.pointerId !== p.id) return
+      if (!draggedRef.current && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 6) return
+      draggedRef.current = true
+      e.preventDefault()
+      setDrag({ from: p.from, x: e.clientX, y: e.clientY, w: p.w, over: slotAt(e.clientX, e.clientY) })
+    }
+    const up = (e) => {
+      const p = pressRef.current
+      if (!p || e.pointerId !== p.id) return
+      pressRef.current = null
+      if (!draggedRef.current) return
+      // 놓은 직후 따라오는 클릭만 무시하고, 그다음 클릭부터는 정상 동작
+      setTimeout(() => (draggedRef.current = false), 0)
+      const to = slotAt(e.clientX, e.clientY)
+      if (to !== null && to !== p.from) {
+        setSlots((prev) => {
+          const next = [...prev]
+          ;[next[p.from], next[to]] = [next[to], next[p.from]]
+          return next
+        })
+      }
+      setDrag(null)
+    }
+    const cancel = () => {
+      pressRef.current = null
+      setDrag(null)
+    }
+    window.addEventListener('pointermove', move, { passive: false })
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', cancel)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', cancel)
+    }
+  }, [])
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ slots, teamId }))
@@ -72,9 +130,15 @@ export default function Tree({ teamId }) {
             return (
               <button
                 key={i}
-                className={`slot${p ? ' filled' : ''}`}
+                data-slot={i}
+                className={`slot${p ? ' filled' : ''}${drag?.from === i ? ' drag-from' : ''}${
+                  drag && drag.over === i && drag.from !== i ? ' drag-over' : ''
+                }`}
                 style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-                onClick={() => setActiveSlot(i)}
+                onPointerDown={(e) => onPointerDown(e, i)}
+                onClick={() => {
+                  if (!draggedRef.current) setActiveSlot(i)
+                }}
                 aria-label={p ? `${p.number} ${p.name} 바꾸기` : '선수 추가'}
               >
                 {p ? <Shirt teamId={p.teamId} number={p.number} name={p.name} /> : <span className="plus">+</span>}
@@ -83,6 +147,14 @@ export default function Tree({ teamId }) {
           })}
         </div>
       </div>
+
+      {drag && slots[drag.from] && (
+        <div className="drag-ghost" style={{ left: drag.x, top: drag.y, width: drag.w }} aria-hidden="true">
+          <Shirt {...slots[drag.from]} />
+        </div>
+      )}
+
+      <p className="drag-tip">걸어 둔 티셔츠를 끌어서 다른 자리로 옮길 수 있어요.</p>
 
       <div className="actions">
         <button className="primary" onClick={save} disabled={busy}>

@@ -135,6 +135,44 @@ button {
   background: rgba(255, 255, 255, 0.25);
 }
 
+/* 트리 드래그로 옮기기 */
+.tree .slot.filled {
+  touch-action: none; /* 휴대폰에서 티셔츠를 끌 때 화면이 같이 스크롤되지 않게 */
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tree .slot.drag-from {
+  opacity: 0.3;
+}
+
+.tree .slot.drag-over::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border: 3px dashed #ffd24a;
+  border-radius: 14px;
+  background: rgba(255, 210, 74, 0.18);
+  pointer-events: none;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 20;
+  transform: translate(-50%, -60%) scale(1.12) rotate(-4deg);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  cursor: grabbing;
+}
+
+.drag-tip {
+  margin: 8px 0 0;
+  color: #7a8394;
+  font-size: 12px;
+  text-align: center;
+}
+
 /* 티셔츠 이미지 + 이름(위) / 등번호(아래) */
 .shirt {
   position: relative;
