@@ -459,13 +459,11 @@ button {
 
 /* SNS 공유 버튼 (기기 공유 창을 못 쓰는 PC 등) */
 .sns {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #e3e8f1;
+  margin-top: 10px;
 }
 
 .sns-tip {
-  margin: 0 0 8px;
+  margin: 8px 0 0;
   color: #7a8394;
   font-size: 12px;
   text-align: center;
@@ -488,9 +486,9 @@ button {
   white-space: nowrap;
 }
 
+.sns-kakao { background: #fee500; color: #191919 !important; }
 .sns-x { background: #111; }
 .sns-fb { background: #1877f2; }
-.sns-more { background: #4a5568; }
 .sns-link { background: #1f7a46; }
 
 /* 라인업(그라운드) */

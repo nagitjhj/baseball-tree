@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { makeCardImage } from './saveImage'
+import { loadKakao, shareKakao } from './kakao'
 
 // 확인 창 (window.confirm 대신)
 export function ConfirmDialog({ title, text, confirmLabel = '확인', onConfirm, onClose }) {
@@ -83,36 +84,43 @@ async function copyText(text) {
   }
 }
 
-// 만든 이미지를 보여 주고 공유하기 / 이미지 저장 버튼을 따로 둡니다.
-// 공유하기: 이미지 파일 공유가 되는 기기(대부분의 휴대폰)는 기기 공유 창(카카오톡, 인스타그램 등)을 띄우고,
-// 안 되는 기기(PC 등)는 SNS 공유 버튼(X, 페이스북, 링크 복사)을 보여 줍니다.
+// 만든 이미지를 보여 주고 공유 버튼들을 둡니다.
+// - 공유하기: 이미지 파일 공유가 되는 기기(대부분의 휴대폰)에서만 보이고, 기기 공유 창을 띄웁니다.
+// - 카카오톡: 만든 이미지가 들어간 카카오톡 메시지 (PC는 카카오 로그인 창이 뜸)
+// - X, 페이스북, 링크 복사: 링크만 공유됩니다.
 function ImagePreview({ title, preview, onClose, onError }) {
-  const [sns, setSns] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [kakaoBusy, setKakaoBusy] = useState(false)
   const url = siteUrl()
   const text = `${title} - ${SHARE_TEXT}`
+  const nativeShare = canShareFile(preview.file)
+
+  // 카카오 버튼을 누르면 바로 열리도록 SDK를 미리 불러 둡니다.
+  useEffect(() => {
+    loadKakao().catch(() => {})
+  }, [])
 
   const share = async () => {
-    if (!canShareFile(preview.file)) {
-      setSns((v) => !v)
-      return
-    }
     try {
       await navigator.share({ files: [preview.file], title })
     } catch (e) {
       if (e?.name !== 'AbortError') {
-        // 파일 공유가 막히면 SNS 공유 버튼으로 대신합니다.
-        setSns(true)
+        onError('공유하지 못했어요. 아래 버튼으로 공유하거나 "이미지 저장"을 눌러 주세요.')
         console.error(e)
       }
     }
   }
 
-  const shareLinkNative = async () => {
+  const kakao = async () => {
+    if (kakaoBusy) return
+    setKakaoBusy(true)
     try {
-      await navigator.share({ title, text, url })
+      await shareKakao({ file: preview.file, dataUrl: preview.dataUrl, title, description: SHARE_TEXT, url })
     } catch (e) {
-      if (e?.name !== 'AbortError') console.error(e)
+      onError('카카오톡 공유를 열지 못했어요. 잠시 후 다시 시도해 주세요.')
+      console.error(e)
+    } finally {
+      setKakaoBusy(false)
     }
   }
 
@@ -148,43 +156,41 @@ function ImagePreview({ title, preview, onClose, onError }) {
         <img className="preview-img" src={preview.dataUrl} alt={`${title} 이미지`} />
         <p className="preview-tip">저장이 안 되면 이미지를 길게 눌러 저장해 주세요.</p>
         <div className="preview-actions">
-          <button className="primary" onClick={share}>
-            공유하기
-          </button>
-          <button className="ghost" onClick={download}>
+          {nativeShare && (
+            <button className="primary" onClick={share}>
+              공유하기
+            </button>
+          )}
+          <button className={nativeShare ? 'ghost' : 'primary'} onClick={download}>
             이미지 저장
           </button>
         </div>
 
-        {sns && (
-          <div className="sns">
-            <p className="sns-tip">이미지는 "이미지 저장"으로 받은 뒤 함께 올려 주세요.</p>
-            <div className="sns-buttons">
-              <button
-                className="sns-x"
-                onClick={() =>
-                  openPopup(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`)
-                }
-              >
-                X
-              </button>
-              <button
-                className="sns-fb"
-                onClick={() => openPopup(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`)}
-              >
-                페이스북
-              </button>
-              {navigator.share && (
-                <button className="sns-more" onClick={shareLinkNative}>
-                  다른 앱
-                </button>
-              )}
-              <button className="sns-link" onClick={copyLink}>
-                {copied ? '복사했어요!' : '링크 복사'}
-              </button>
-            </div>
+        <div className="sns">
+          <div className="sns-buttons">
+            <button className="sns-kakao" onClick={kakao} disabled={kakaoBusy}>
+              {kakaoBusy ? '여는 중...' : '카카오톡'}
+            </button>
+            <button
+              className="sns-x"
+              onClick={() =>
+                openPopup(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`)
+              }
+            >
+              X
+            </button>
+            <button
+              className="sns-fb"
+              onClick={() => openPopup(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`)}
+            >
+              페이스북
+            </button>
+            <button className="sns-link" onClick={copyLink}>
+              {copied ? '복사했어요!' : '링크 복사'}
+            </button>
           </div>
-        )}
+          <p className="sns-tip">X·페이스북은 링크만 올라가요. 이미지는 저장해서 함께 올려 주세요.</p>
+        </div>
       </div>
     </div>
   )
