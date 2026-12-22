@@ -89,6 +89,9 @@ export default function App() {
 
   const go = (id) => {
     const url = id === 'home' ? '/' : `/${id}/`
+    // 방문 통계(애널리틱스)가 주소 변경을 페이지 이동으로 기록할 때 새 제목이 잡히도록 먼저 바꿉니다.
+    const seo = seoOf(id)
+    if (seo) document.title = seo.title
     window.history.pushState(null, '', url)
     setView(id)
     window.scrollTo(0, 0)

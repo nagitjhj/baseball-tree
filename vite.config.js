@@ -4,6 +4,19 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { PAGES, INFO_SEO, SITE_URL, seoOf } from './src/pages.js'
 
+// Google 애널리틱스 측정 ID. 배포용 빌드에만 넣어서, 개발 중(localhost) 접속은 통계에 안 잡히게 합니다.
+const GA_ID = 'G-18H6K843SR'
+const gaTag = `
+    <!-- Google 애널리틱스 (방문자 통계) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '${GA_ID}');
+    </script>
+  </head>`
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
 // index.html의 제목, 설명, 대표 주소, 공유 카드 정보를 페이지에 맞게 바꿉니다.
@@ -28,6 +41,9 @@ function pagesPlugin() {
     apply: 'build',
     configResolved(c) {
       outDir = c.build.outDir
+    },
+    transformIndexHtml(html) {
+      return html.replace('</head>', gaTag)
     },
     closeBundle() {
       const base = readFileSync(join(outDir, 'index.html'), 'utf-8')
