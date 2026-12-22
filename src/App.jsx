@@ -17,11 +17,27 @@ const teamById = Object.fromEntries(TEAMS.map((t) => [t.id, t]))
 // 메뉴가 늘어나면 여기에 항목을 추가하고, 아래 화면 분기(App 안)에 컴포넌트를 연결하면 됩니다.
 const PAGES = [
   {
-    id: 'tree',
-    name: '야구 트리 만들기',
-    desc: '좋아하는 선수 유니폼으로 나만의 크리스마스 트리를 꾸며요.',
-    sub: '구단을 고르고, 트리의 자리를 눌러 선수를 걸어보세요.',
-    thumb: 'tree.png',
+    id: 'fortune',
+    name: '오늘의 야구 운세',
+    desc: '응원팀을 고르면 오늘의 행운 선수와 운세를 알려 드려요.',
+    sub: '구단을 고르고 오늘의 운세를 뽑아 보세요. 하루가 지나면 새 운세가 나와요.',
+    thumb: 'fortune-thumb.png',
+    needsTeam: true,
+  },
+  {
+    id: 'quiz',
+    name: '응원팀 성향 테스트',
+    desc: '질문 10개로 나와 어울리는 KBO 구단을 찾아 보세요.',
+    sub: '마음 가는 대로 골라 보세요. 재미로 보는 테스트예요.',
+    thumb: 'quiz-thumb.png',
+    needsTeam: false,
+  },
+  {
+    id: 'worldcup',
+    name: '선수 월드컵',
+    desc: '선수 16명 중 내 최애를 1대1로 골라 우승자를 가려요.',
+    sub: '구단을 고르고 시작하세요. 마음에 드는 선수를 눌러 최애를 가려 보세요.',
+    thumb: 'worldcup-thumb.png',
     needsTeam: true,
   },
   {
@@ -41,36 +57,20 @@ const PAGES = [
     needsTeam: true,
   },
   {
+    id: 'tree',
+    name: '야구 트리 만들기',
+    desc: '좋아하는 선수 유니폼으로 나만의 크리스마스 트리를 꾸며요.',
+    sub: '구단을 고르고, 트리의 자리를 눌러 선수를 걸어보세요.',
+    thumb: 'tree.png',
+    needsTeam: true,
+  },
+  {
     id: 'attend',
     name: '직관 승률 카드',
     desc: '직관 간 경기의 승패를 기록하고 내 직관 승률 카드를 만들어요.',
     sub: '응원팀을 고르고 직관 간 경기를 기록해 보세요. 기록은 이 기기에만 저장돼요.',
     thumb: 'attend-thumb.png',
     needsTeam: true,
-  },
-  {
-    id: 'worldcup',
-    name: '선수 월드컵',
-    desc: '선수 16명 중 내 최애를 1대1로 골라 우승자를 가려요.',
-    sub: '구단을 고르고 시작하세요. 마음에 드는 선수를 눌러 최애를 가려 보세요.',
-    thumb: 'worldcup-thumb.png',
-    needsTeam: true,
-  },
-  {
-    id: 'fortune',
-    name: '오늘의 야구 운세',
-    desc: '응원팀을 고르면 오늘의 행운 선수와 운세를 알려 드려요.',
-    sub: '구단을 고르고 오늘의 운세를 뽑아 보세요. 하루가 지나면 새 운세가 나와요.',
-    thumb: 'fortune-thumb.png',
-    needsTeam: true,
-  },
-  {
-    id: 'quiz',
-    name: '응원팀 성향 테스트',
-    desc: '질문 10개로 나와 어울리는 KBO 구단을 찾아 보세요.',
-    sub: '마음 가는 대로 골라 보세요. 재미로 보는 테스트예요.',
-    thumb: 'quiz-thumb.png',
-    needsTeam: false,
   },
 ]
 const pageById = Object.fromEntries(PAGES.map((p) => [p.id, p]))
